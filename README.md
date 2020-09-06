@@ -1,20 +1,3 @@
-# Live URL
-https://piyali-ecommerce.herokuapp.com
-
-# Admin URL
-https://piyali-ecommerce.herokuapp.com/#/admin
-
-# Swagger URL
-https://piyali-ecommerce.herokuapp.com/api-docs/
-
-login credentails
-```
-piyali@gmail.com / admin123
-demo@gmail.com / demo123
-admintest@gmail.com / test123
-```
-
-
 # Run Ecommerce application
 Run these two scripts in two different git bash 
 npm start will start my Angular Application and npm run start:server will start my Node server
@@ -207,71 +190,6 @@ ng build --prod
 
 ```
 http-server -p 8081 -c-1 dist/ecommerce
-```
-
-## Configure Application Settings
-
-```
-import { Injectable, isDevMode } from '@angular/core';
-
-@Injectable({
-    providedIn: 'root'
-  })
-
-export class AppConfig {
-    apiEndpoint: string;
-    API_CATEGORY_PATH: string;
-    API_CONTENT_PATH: string;
-    API_PRODUCT_LIST_PATH: string;
-    API_PRODUCT_DETAILS_PATH: string;
-    API_PRODUCT_ADD_PATH: string;
-    API_PRODUCT_DELETE_PATH: string;
-    API_REGISTER_PATH: string;
-    API_LOGIN_PATH: string;
-    API_CART_PATH: string;
-    API_CART_CHECK_PRODUCT: string;
-    API_CART_ADD_PRODUCT_QUANTITY: string;
-    API_CART_DELETE_PRODUCT_QUANTITY: string;
-    API_CART_REMOVE_PRODUCT: string;
-    API_CUSTOMERSBYYEAR: string;
-    API_CUTOMERSBYGENDER: string;
-    API_PRODUCTSBYCATEGORY: string;
-    IMAGE_PATH: string;
-    ERROR_MSG_PATH: string;
-    VALIDATION_ERROR_MSG_PATH: string;
-
-    envDevMode: Boolean;
-
-    constructor() {
-        console.log('Environment in Development mode => ', isDevMode());
-        this.envDevMode = isDevMode();
-        if (this.envDevMode) {
-            this.apiEndpoint = 'http://localhost:3000/';
-        } else {
-            this.apiEndpoint = 'https://piyali-ecommerce.herokuapp.com/';
-        }
-        this.API_CATEGORY_PATH = 'api/categories';
-        this.API_CONTENT_PATH = 'api/content';
-        this.API_PRODUCT_LIST_PATH = 'api/products';
-        this.API_PRODUCT_DETAILS_PATH = 'api/products/productdetails';
-        this.API_PRODUCT_ADD_PATH = '';
-        this.API_PRODUCT_DELETE_PATH = '';
-        this.API_REGISTER_PATH = 'api/auth/register';
-        this.API_LOGIN_PATH = 'api/auth/login';
-        this.API_CART_PATH = 'api/cart';
-        this.API_CART_CHECK_PRODUCT = 'api/cart/check';
-        this.API_CART_ADD_PRODUCT_QUANTITY = 'api/cart/addqty';
-        this.API_CART_DELETE_PRODUCT_QUANTITY = 'api/cart/deleteqty';
-        this.API_CART_REMOVE_PRODUCT = 'api/cart/removeprod';
-        this.API_CUSTOMERSBYYEAR = 'api/admin/customersbyyear';
-        this.API_CUTOMERSBYGENDER = 'api/admin/customersbygender';
-        this.API_PRODUCTSBYCATEGORY = 'api/admin/productsbycategory';
-        this.IMAGE_PATH = 'images/products/';
-        this.ERROR_MSG_PATH = 'api/errors';
-        this.VALIDATION_ERROR_MSG_PATH = 'api/validationerrors';
-    }
-}
-
 ```
 
 ## isDevMode in Angular
@@ -580,20 +498,6 @@ mongoose.exports = mongoose.Model('Categories', categoriesSchema);
 ```
 
 # Connecting our Node Express App to MongoDB 
-### connect with mLab (mLab is now part of MongoDB, Inc.)
-
-How will you create a database in mLab : 
-1. https://www.linkedin.com/pulse/create-database-mongodb-using-mlabcom-piyali-das/
-2. https://www.youtube.com/watch?v=GrphDM8CJ6Q
-
-1. Create a database ecommerce in mLab
-2. Now you have to create multiple tables in ecommerce database like categories, content, errors, products, validationerrors (see from assets/mockdata)
-3. connection string mongodb://<dbuser>:<dbpassword>.mlab.com:41557/ecommerce which will be use in database.js to connect with nodejs
-4. create a folder config in ecommerce_backend folder
-5. create a database.js file in config folder to build connectivity with mlab using authentication details
-6. create a models folder in ecommerce_backend folder
-7. Create a schema categories.js. You have to create multiple schema for each and every tables
-
 ### app.js
 
 ```
@@ -718,17 +622,6 @@ Following is the content of the modified HTML host file app.component.html.
    style = "width: 100%; height: 400px; display: block;">
 </highcharts-chart>
 ```
-
-# Swagger tutorials
-
-https://www.youtube.com/watch?v=qemG0CWOx1I
-https://github.com/Sean-Bradley/Seans-TypeScript-NodeJS-CRUD-REST-API-Boilerplate
-https://www.youtube.com/watch?v=PbwQWw7xSOM
-http://petstore.swagger.io/
-https://itnext.io/setting-up-swagger-in-a-node-js-application-d3c4d7aa56d4
-https://www.youtube.com/watch?v=w71TrUUWRDU
-https://swagger.io/docs/
-http://editor.swagger.io/?_ga=2.212193814.307479361.1574600989-1925759619.1574389229
 
 # Swagger Implementation
 
